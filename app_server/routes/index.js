@@ -7,6 +7,10 @@ router.get('/', (req, res) => {
     res.redirect('/travel');
 });
 
+// travel list page
 router.get('/travel', ctrlTravel.travelList);
+
+// placeholder for individual trip pages
+router.get('/travel/:tripCode', ctrlTravel.travelDetails);
 
 module.exports = router;

@@ -1,0 +1,20 @@
+<div class="page-header">
+  <h2>Available Trips</h2>
+</div>
+
+<div class="trips-list">
+  {{#if trips.length}}
+    {{#each trips}}
+      <div class="trip-item">
+        <h3>{{name}}</h3>
+        <img src="/images/{{image}}" alt="{{name}}" width="250" />
+        <p><strong>Resort:</strong> {{resort}}</p>
+        <p><strong>Length:</strong> {{length}}</p>
+        <p><strong>Price Per Person:</strong> ${{perPerson}}</p>
+        <a href="/api/trips/{{code}}">View Trip Data</a>
+      </div>
+    {{/each}}
+  {{else}}
+    <p>No trips available.</p>
+  {{/if}}
+</div>

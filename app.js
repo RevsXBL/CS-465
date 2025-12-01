@@ -5,6 +5,9 @@ var cookieParser = require('cookie-parser');
 var logger = require('morgan');
 const hbs = require('hbs');   // Added for partials
 
+require('./app_api/models/db.js');                     // Connect to MongoDB + load models
+const apiRoutes = require('./app_api/routes/index'); // Load API routing
+
 var indexRouter = require('./app_server/routes/index'); 
 
 var app = express();
@@ -22,6 +25,9 @@ app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 
+app.use('/api', apiRoutes);
+
+// Website routes
 app.use('/', indexRouter);
 
 // catch 404 and forward to error handler
